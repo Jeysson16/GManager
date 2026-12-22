@@ -4,7 +4,7 @@
         <nav class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
             <a href="{{ route('categories.index') }}" class="hover:text-red-600">Inicio</a>
             <span>/</span>
-            <a href="{{ route('services.index') }}" class="hover:text-red-600">Catálogo & Blog</a>
+            <a href="{{ route('services.index') }}" class="hover:text-red-600">Servicios</a>
             @if ($service->category)
                 <span>/</span>
                 <a href="{{ route('categories.show', $service->category->slug) }}" class="hover:text-red-600">{{ $service->category->title }}</a>
@@ -25,7 +25,7 @@
                 </div>
                 <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ $service->title }}</h1>
                 <p class="mt-2 text-xs font-medium text-red-100/80">
-                    URL amigable: /servicios/{{ $service->slug }} · Publicado desde FilamentPHP
+                    Actualizado el {{ $service->updated_at?->format('d/m/Y') ?? now()->format('d/m/Y') }}
                 </p>
             </div>
 
@@ -33,7 +33,7 @@
                 <div>
                     <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Descripción del servicio</h2>
                     <div class="rich-content mt-4 text-base text-slate-700 dark:text-slate-300">
-                        {!! $service->description ?: '<p>Servicio técnico especializado de GM Estilos configurado desde el panel administrativo.</p>' !!}
+                        {!! $service->description ?: '<p>Servicio técnico especializado de GM Estilos para talleres y marcas de calzado.</p>' !!}
                     </div>
                 </div>
 
@@ -55,13 +55,13 @@
                             </div>
                         @endif
                         <div class="flex justify-between">
-                            <dt class="text-slate-500">Estado CMS</dt>
-                            <dd class="font-bold text-emerald-600 dark:text-emerald-400">Visible públicamente</dd>
+                            <dt class="text-slate-500">Disponibilidad</dt>
+                            <dd class="font-bold text-emerald-600 dark:text-emerald-400">Disponible para pedido</dd>
                         </div>
                     </dl>
-                    <a href="/mantenimiento/orders/create"
+                    <a href="{{ route('services.index') }}"
                        class="mt-4 block w-full rounded-xl bg-red-600 px-4 py-2.5 text-center text-sm font-bold text-white transition hover:bg-red-700">
-                        Registrar orden PE en Filament
+                        Ver más servicios
                     </a>
                 </aside>
             </div>

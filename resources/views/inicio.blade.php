@@ -5,45 +5,45 @@
             <div class="mx-auto max-w-3xl text-center">
                 <span class="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
                     <span class="h-1.5 w-1.5 rounded-full bg-red-600"></span>
-                    Catálogo Editorial & CMS · Laravel + FilamentPHP
+                    Precisión e Innovación en Calzado
                 </span>
                 <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
                     Servicios Especializados para tu <span class="text-red-600 dark:text-red-400">Calzado</span>
                 </h1>
                 <p class="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-                    Explora nuestras líneas técnicas, guías de servicio y tarifas actualizadas directamente desde nuestro panel administrativo <strong class="font-semibold text-slate-800 dark:text-white">FilamentPHP</strong>. Precisión, calidad e innovación en cada lote.
+                    Cada uno de nuestros servicios está diseñado para ofrecerte la máxima precisión, calidad e innovación, asegurando que tus colecciones destaquen en cada detalle.
                 </p>
                 <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
                     <a href="{{ route('services.index') }}"
                        class="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition hover:bg-red-700">
-                        Explorar Catálogo & Blog
+                        Explorar Catálogo
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                         </svg>
                     </a>
-                    <a href="/mantenimiento"
+                    <a href="#categorias"
                        class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 shadow-sm transition hover:border-red-300 hover:text-red-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
-                        Gestionar en FilamentPHP
+                        Ver Categorías
                     </a>
                 </div>
             </div>
 
-            <!-- Quick Highlights -->
+            <!-- Highlights -->
             <div class="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
                 <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-5 text-left shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Categorías activas</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Líneas técnicas</p>
                     <p class="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">{{ $categories->count() }}</p>
-                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Publicadas con editor enriquecido</p>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Especialidades para talleres y marcas</p>
                 </div>
                 <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-5 text-left shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Catálogo público</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Catálogo vigente</p>
                     <p class="mt-1 text-3xl font-extrabold text-red-600 dark:text-red-400">{{ $featuredServices->count() }}+</p>
-                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Servicios visibles por slug SEO</p>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Servicios y guías actualizadas</p>
                 </div>
                 <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-5 text-left shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Backoffice integrado</p>
-                    <p class="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">Filament 3</p>
-                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">CMS, pedidos PE y exportación Excel</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Trazabilidad</p>
+                    <p class="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">Por Lote</p>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Control de tallas, insumos y entregas</p>
                 </div>
             </div>
         </div>
@@ -53,11 +53,11 @@
     <section id="categorias" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400">Líneas de especialidad</p>
-                <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Categorías publicadas</h2>
+                <p class="text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400">Especialidades</p>
+                <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Nuestras categorías de servicio</h2>
             </div>
             <a href="{{ route('services.index') }}" class="text-sm font-bold text-red-600 transition hover:text-red-700 dark:text-red-400">
-                Ver todas las publicaciones →
+                Ver catálogo completo →
             </a>
         </div>
 
@@ -67,7 +67,7 @@
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <span class="inline-flex items-center rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700 dark:bg-red-500/15 dark:text-red-300">
-                                /categories/{{ $category->slug }}
+                                Especialidad
                             </span>
                             <span class="text-xs font-semibold text-slate-400">
                                 {{ $category->public_services_count ?? 0 }} servicios
@@ -83,11 +83,11 @@
 
                     <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                         <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                            {{ $category->stereotypes_count ?? 0 }} estereotipos técnicos
+                            {{ $category->stereotypes_count ?? 0 }} modelos de referencia
                         </span>
                         <a href="{{ route('categories.show', $category->slug) }}"
                            class="inline-flex items-center gap-1.5 text-sm font-bold text-red-600 transition group-hover:translate-x-0.5 hover:text-red-700 dark:text-red-400">
-                            Leer publicación
+                            Aprende más
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                             </svg>
@@ -96,21 +96,21 @@
                 </article>
             @empty
                 <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
-                    <p class="text-base font-bold text-slate-800 dark:text-white">Aún no hay categorías publicadas</p>
-                    <p class="mt-1 text-sm text-slate-500">Crea la primera categoría desde el panel administrativo FilamentPHP en <code class="font-semibold text-red-600">/mantenimiento</code>.</p>
+                    <p class="text-base font-bold text-slate-800 dark:text-white">Próximamente nuevas categorías</p>
+                    <p class="mt-1 text-sm text-slate-500">Estamos actualizando nuestro catálogo de servicios especializados.</p>
                 </div>
             @endforelse
         </div>
     </section>
 
-    <!-- Últimas Publicaciones del Catálogo (Servicios Públicos) -->
+    <!-- Últimas Publicaciones del Catálogo -->
     @if ($featuredServices->isNotEmpty())
         <section class="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
             <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p class="text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400">Publicaciones recientes · CMS</p>
-                        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">Catálogo público de servicios</h2>
+                        <p class="text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400">Novedades</p>
+                        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">Servicios destacados</h2>
                     </div>
                     <a href="{{ route('services.index') }}" class="inline-flex items-center gap-1 text-sm font-bold text-slate-700 hover:text-red-600 dark:text-slate-300">
                         Explorar todo el catálogo →
@@ -143,7 +143,7 @@
                                     </p>
                                 </div>
                                 <div class="mt-4 flex items-center justify-between pt-3 text-xs font-bold text-red-600 dark:text-red-400">
-                                    <span>Ficha técnica completa</span>
+                                    <span>Ver ficha técnica</span>
                                     <span>→</span>
                                 </div>
                             </div>

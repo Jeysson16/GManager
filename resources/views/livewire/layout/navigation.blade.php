@@ -22,7 +22,7 @@ new class extends Component
                 <div class="leading-tight">
                     <span class="text-lg font-extrabold tracking-tight text-red-600 dark:text-red-400">GM</span>
                     <span class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Estilos</span>
-                    <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-widest text-slate-400">Catálogo & CMS</span>
+                    <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-widest text-slate-400">Servicios para Calzado</span>
                 </div>
             </a>
 
@@ -34,19 +34,18 @@ new class extends Component
                 </a>
                 <a href="{{ route('services.index') }}"
                    class="rounded-full px-4 py-2 text-sm font-semibold transition {{ request()->routeIs('services.*') ? 'bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white' }}">
-                    Catálogo & Blog
+                    Catálogo y Servicios
                 </a>
                 <a href="{{ route('categories.index') }}#categorias"
                    class="rounded-full px-4 py-2 text-sm font-semibold transition {{ request()->routeIs('categories.show') ? 'bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white' }}">
                     Categorías
                 </a>
-                <a href="/mantenimiento"
-                   class="ml-1 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-600 dark:bg-red-600 dark:hover:bg-red-500">
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
-                    </svg>
-                    Panel Filament
-                </a>
+                @auth
+                    <a href="/mantenimiento"
+                       class="ml-1 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-600 dark:bg-red-600 dark:hover:bg-red-500">
+                        Mantenimiento
+                    </a>
+                @endauth
             </div>
 
             <!-- Right Actions -->
@@ -73,7 +72,7 @@ new class extends Component
                                 <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ auth()->user()->email }}</p>
                             </div>
                             <div class="p-1.5">
-                                <a href="/mantenimiento" class="block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-700">Panel FilamentPHP</a>
+                                <a href="/mantenimiento" class="block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-700">Mantenimiento</a>
                                 <a href="/profile" class="block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-700">Mi Perfil</a>
                                 <button wire:click="logout" class="w-full rounded-xl px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10">Cerrar sesión</button>
                             </div>
@@ -101,9 +100,13 @@ new class extends Component
     <div x-show="open" @click.away="open = false" x-cloak class="border-t border-slate-200 bg-white px-4 py-4 md:hidden dark:border-slate-800 dark:bg-slate-900">
         <div class="flex flex-col gap-1.5">
             <a href="{{ route('categories.index') }}" class="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-red-50 hover:text-red-700 dark:text-slate-200 dark:hover:bg-slate-800">Inicio</a>
-            <a href="{{ route('services.index') }}" class="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-red-50 hover:text-red-700 dark:text-slate-200 dark:hover:bg-slate-800">Catálogo & Blog</a>
+            <a href="{{ route('services.index') }}" class="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-red-50 hover:text-red-700 dark:text-slate-200 dark:hover:bg-slate-800">Catálogo y Servicios</a>
             <a href="{{ route('categories.index') }}#categorias" class="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-red-50 hover:text-red-700 dark:text-slate-200 dark:hover:bg-slate-800">Categorías</a>
-            <a href="/mantenimiento" class="mt-2 rounded-xl bg-red-600 px-3.5 py-2.5 text-center text-sm font-bold text-white">Abrir Panel FilamentPHP</a>
+            @auth
+                <a href="/mantenimiento" class="mt-2 rounded-xl bg-red-600 px-3.5 py-2.5 text-center text-sm font-bold text-white">Mantenimiento</a>
+            @else
+                <a href="{{ route('login') }}" class="mt-2 rounded-xl bg-slate-900 px-3.5 py-2.5 text-center text-sm font-bold text-white">Ingresar</a>
+            @endauth
         </div>
     </div>
 </nav>

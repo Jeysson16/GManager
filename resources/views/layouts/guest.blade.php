@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ $title ?? 'GM Estilos · Catálogo & Blog de Servicios para Calzado' }}</title>
+        <title>{{ $title ?? 'GM Estilos · Servicios Especializados para tu Calzado' }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -64,16 +64,18 @@
                             <p class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
                                 <span class="text-red-600 dark:text-red-400">GM</span> Estilos
                             </p>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">Catálogo editorial & gestión de servicios para calzado · Laravel + FilamentPHP</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Servicios especializados de diseño, corte láser y producción para calzado</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
                         <a href="{{ route('categories.index') }}" class="transition hover:text-red-600 dark:hover:text-red-400">Inicio</a>
-                        <a href="{{ route('services.index') }}" class="transition hover:text-red-600 dark:hover:text-red-400">Catálogo & Blog</a>
+                        <a href="{{ route('services.index') }}" class="transition hover:text-red-600 dark:hover:text-red-400">Servicios</a>
                         <a href="{{ route('categories.index') }}#categorias" class="transition hover:text-red-600 dark:hover:text-red-400">Categorías</a>
-                        <a href="/mantenimiento" class="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3.5 py-1.5 text-xs font-bold text-red-700 ring-1 ring-inset ring-red-200 transition hover:bg-red-100 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-500/30">
-                            Panel FilamentPHP
-                        </a>
+                        @auth
+                            <a href="/mantenimiento" class="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3.5 py-1.5 text-xs font-bold text-red-700 ring-1 ring-inset ring-red-200 transition hover:bg-red-100 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-500/30">
+                                Administración
+                            </a>
+                        @endauth
                     </div>
                 </div>
             </div>

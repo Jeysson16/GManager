@@ -4,13 +4,13 @@
         <div class="flex flex-col gap-6 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 lg:flex-row lg:items-end lg:justify-between dark:border-slate-800 dark:bg-slate-900">
             <div class="max-w-2xl">
                 <span class="inline-flex items-center rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-700 dark:bg-red-500/15 dark:text-red-300">
-                    Catálogo & Blog · Publicación Laravel + FilamentPHP
+                    Catálogo y Publicaciones
                 </span>
                 <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-                    Catálogo de Servicios y Publicaciones
+                    Catálogo de Servicios para Calzado
                 </h1>
                 <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    Cada ficha técnica y servicio publicado aquí se redacta con editor enriquecido y se habilita en un clic desde el panel administrativo FilamentPHP.
+                    Conoce el detalle de cada proceso, materiales compatibles y tarifas referenciales para tu producción.
                 </p>
             </div>
 
@@ -57,8 +57,8 @@
                                 S/ {{ number_format((float) $service->price, 2) }}
                             </span>
                         </div>
-                        <p class="relative text-[11px] font-semibold text-white/85">
-                            /servicios/{{ $service->slug }}
+                        <p class="relative text-xs font-semibold text-white/90">
+                            {{ $service->updated_at?->format('d M Y') ?? 'Disponible' }}
                         </p>
                     </div>
 
@@ -74,18 +74,18 @@
 
                         <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                             <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                {{ $service->material?->title ? 'Material: ' . $service->material->title : 'Servicio estándar' }}
+                                {{ $service->material?->title ? 'Material: ' . $service->material->title : 'Servicio especializado' }}
                             </span>
                             <a href="{{ route('services.show', $service->slug) }}" class="text-sm font-bold text-red-600 hover:text-red-700 dark:text-red-400">
-                                Leer ficha →
+                                Ver detalle →
                             </a>
                         </div>
                     </div>
                 </article>
             @empty
                 <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
-                    <p class="text-base font-bold text-slate-900 dark:text-white">No se encontraron publicaciones con ese filtro</p>
-                    <p class="mt-1 text-sm text-slate-500">Prueba limpiando la búsqueda o publica un nuevo servicio marcando <strong>Visible Públicamente</strong> en FilamentPHP.</p>
+                    <p class="text-base font-bold text-slate-900 dark:text-white">No se encontraron servicios con ese filtro</p>
+                    <p class="mt-1 text-sm text-slate-500">Prueba limpiando la búsqueda o eligiendo otra categoría.</p>
                 </div>
             @endforelse
         </div>
