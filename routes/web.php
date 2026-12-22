@@ -7,26 +7,19 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
 */
 
+Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
+Route::get('/categories/{slug}', [CategoryController::class, 'show'])->name('categories.show');
+Route::get('/servicios', [CategoryController::class, 'services'])->name('services.index');
+Route::get('/servicios/{slug}', [CategoryController::class, 'showService'])->name('services.show');
 
+Route::view('/gracias', '/gracias')->name('gracias');
 
-Route::view('/gracias', '/gracias');
-
-//
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
-
-    Route::get('/', [CategoryController::class, 'index'])->name('categories.index');
-    Route::get('/categories/{slug}', [CategoryController::class, 'show'])->name('categories.show');
-    
 Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');

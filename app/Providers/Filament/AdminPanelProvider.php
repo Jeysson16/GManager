@@ -27,6 +27,8 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('mantenimiento')
             ->path('mantenimiento')
+            ->brandName('GM Estilos · CMS')
+            ->sidebarCollapsibleOnDesktop()
             ->login()
             ->colors([
                 'primary' => Color::Red,

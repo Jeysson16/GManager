@@ -198,8 +198,13 @@ class ServiceResource extends Resource
                     ]),
 
                     Forms\Components\Section::make('Caracteristicas')
-                        ->description('Menciona caracteristicas opcionales para este servicio')
+                        ->description('Menciona caracteristicas opcionales y portada para la publicación en el catálogo')
                         ->schema([
+                            Forms\Components\FileUpload::make('image')
+                                ->label('Imagen de portada')
+                                ->image()
+                                ->directory('servicios')
+                                ->columnSpanFull(),
                             Forms\Components\TextInput::make('folder_location')
                                 ->label('Ubicacion de carpeta')
                                 ->maxLength(255)
@@ -208,7 +213,7 @@ class ServiceResource extends Resource
                                 ->label('Precio')
                                 ->required()
                                 ->numeric()
-                                ->rules('regex:/^\d{1,6}(\. \d{0.2})?$/')
+                                ->rules('regex:/^\d{1,6}(\.\d{1,2})?$/')
                                 ->minValue(0.00)
                                 ->prefix('S/'),
                     ])->columns(2),
@@ -219,6 +224,10 @@ class ServiceResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\ImageColumn::make('image')
+                    ->label('Portada')
+                    ->circular()
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('title')
                     ->label('Servicio')
                     ->sortable()
